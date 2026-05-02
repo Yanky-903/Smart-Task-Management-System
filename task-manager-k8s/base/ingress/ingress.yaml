@@ -1,0 +1,63 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: smarttask-ingress
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+    - host: taskmanager.com
+      http:
+        paths:
+          - path: /api/users
+            pathType: Prefix
+            backend:
+              service:
+                name: user-service
+                port:
+                  number: 8080
+
+          - path: /api/tasks
+            pathType: Prefix
+            backend:
+              service:
+                name: task-service
+                port:
+                  number: 8080
+
+          - path: /api/notifications
+            pathType: Prefix
+            backend:
+              service:
+                name: notification-service
+                port:
+                  number: 8080
+          - path: /api/comments
+            pathType: Prefix
+            backend:
+              service:
+                name: comment-service
+                port:
+                  number: 8080
+          - path: /api/nlp/text-to-task
+            pathType: Exact
+            backend:
+              service:
+                name: nlp-service
+                port:
+                  number: 5001
+
+          - path: /api/nlp/audio-to-task
+            pathType: Exact
+            backend:
+              service:
+                name: nlp-service
+                port:
+                  number: 5001
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80
